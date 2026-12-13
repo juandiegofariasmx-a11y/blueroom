@@ -133,7 +133,7 @@ nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height
 </style>
 <section class="cine" id="cine" aria-label="Sala Esquinera Litibu">
 <div class="st">
-<img class="layer l1" src="img/sala-esquinera-litibu-kirby-white-0.webp" alt="Sala Esquinera Litibu en una sala iluminada" fetchpriority="high">
+<video class="layer l1" id="heroV" src="https://d8j0ntlcm91z4.cloudfront.net/user_39XfBBzoI5q6fFpFdPAgy7pLEGX/hf_20261213_222713_1b963306-1ebd-43ec-ad0b-9602a6557a17.mp4" poster="img/sala-esquinera-litibu-kirby-white-0.webp" muted playsinline autoplay preload="auto" aria-label="Sala Esquinera Litibu en una sala iluminada"></video>
 <img class="layer l2" src="img/sala-esquinera-litibu-kirby-white-3.webp" alt="Detalle de cojines de la Sala Litibu">
 <div class="shade"></div>
 <div class="txt"><div class="wrap">
@@ -381,6 +381,7 @@ const FAM = {
 const TONES = [['Madera', /nogal|parota|tzalam|okume|madera|pino/i], ['Gris', /gris|plata|charcoal|steel|pebble/i], ['Beige y claros', /beige|white|blanc|linen|capuchino|flax|sparta|daca|late/i], ['Café', /caf[eé]|coffee|moca|chocolate/i], ['Negro', /negro|ebony|black/i]];
 let P = [];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const heroV = document.getElementById('heroV'); if (heroV && reduce) { heroV.removeAttribute('autoplay'); heroV.pause(); }
 const hasG = !!window.gsap && !reduce;
 let lenis = null;
 if (hasG) {
