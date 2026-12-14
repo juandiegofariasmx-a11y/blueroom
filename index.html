@@ -164,6 +164,29 @@ nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height
 .cat small{display:block;font:500 13px Manrope,sans-serif;letter-spacing:0;opacity:.85;margin-top:4px}
 @media(max-width:760px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style>
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(22px,4vw,48px);margin-top:36px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.qdots{display:flex;gap:6px}.qdots i{width:36px;height:4px;border-radius:2px;background:var(--line)}.qdots i.on{background:var(--blue)}
+.qstep h3{font-size:clamp(22px,2.4vw,30px);margin-bottom:6px}.qstep>p{color:var(--mut);margin:0 0 20px}
+.qopts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.qopt{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-height:120px;padding:18px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 16px Manrope,sans-serif;cursor:pointer;text-align:left;transition:border-color .2s,background .2s}
+.qopt:hover{border-color:var(--ink)}.qopt[aria-pressed=true]{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 8%,var(--bg))}
+.qopt small{font:500 13px Manrope,sans-serif;color:var(--mut)}.qopt svg{color:var(--blue)}
+.qbud{font:500 clamp(34px,5vw,56px)/1 var(--f2);letter-spacing:-.03em;margin:6px 0 18px}
+.qrange{width:100%;accent-color:#243FDB;height:28px}
+.qrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.qin{display:flex;align-items:center;gap:10px;margin-top:16px}.qin input{width:160px;min-height:52px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 20px Manrope,sans-serif;padding:0 14px}
+.qnav{display:flex;justify-content:space-between;gap:12px;margin-top:28px}
+.qres{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 18px;margin-top:22px}
+.fitb{display:inline-block;margin-top:4px;font-size:12px;font-weight:600;color:#147A3D}
+@media(max-width:860px){.qopts{grid-template-columns:repeat(2,minmax(0,1fr))}.qres{grid-template-columns:repeat(2,minmax(0,1fr))}.qopt{min-height:96px}}
+</style>
+<section class="band" id="encuentra" style="padding-bottom:0"><div class="wrap">
+<span class="eyebrow">Te ayudamos a elegir</span>
+<h2 class="split">Encuentra tu mueble ideal en 20 segundos</h2>
+<div class="quiz" id="quiz" aria-live="polite"></div>
+</div></section>
 <section class="band"><div class="wrap">
 <span class="eyebrow">Categorías</span>
 <h2 class="split">Encuentra tu espacio</h2>
@@ -484,11 +507,58 @@ const clearF = () => { $('fPrice').value = ''; $('fTone').value = ''; $('fSort')
 const S = [['Menos de 2 m', 'Busca salas de hasta 180 cm: love seats, sofás de 2 plazas o un sofá cama compacto.', 40], ['2 a 2.6 m', 'Te caben sofás de 3 plazas de alrededor de 220 cm, con espacio para una mesa lateral.', 62], ['Más de 2.6 m', 'Puedes ir por una esquinera o modular de 280 cm o más, con chaise o consola.', 88]];
 const pick = i => { $('pills').querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-pressed', j === i)); $('tip').textContent = S[i][1]; $('wallTxt').textContent = 'Pared de ' + S[i][0].toLowerCase(); $('sofa').style.width = S[i][2] + '%'; };
 
+
+// ---- Encuentra tu mueble ideal
+const FOOT = t => { t = t.toLowerCase();
+ const r = [[/esquinera/, 280, 200], [/modular/, 300, 160], [/sof[aá] cama/, 200, 95], [/love seat/, 160, 90], [/reclinable/, 90, 95], [/sof[aá]/, 220, 90], [/sill[oó]n/, 80, 80], [/set de 2 mesas/, 80, 80], [/mesa de centro/, 110, 60], [/centro de tv/, 180, 45], [/bufetero/, 160, 45], [/para 8|bruselas/, 220, 100], [/para 6|6p|6 personas|dali|alejandr/, 180, 90], [/para 4|4p|4 personas|holland|armida/, 120, 80], [/jacob|liam|corey/, 45, 45], [/banco/, 140, 40], [/silla/, 50, 55], [/rec[aá]mara|cama|neruda|marquis/, 200, 210], [/cabecera/, 200, 12], [/bur[oó]/, 50, 40], [/c[oó]moda/, 120, 45], [/espejo/, 80, 5], [/escritorio/, 120, 60], [/base/, 140, 190]];
+ for (const [re, w, d] of r) if (re.test(t)) return [w, d]; return [100, 60]; };
+const QK = [['Salas', 'Sala o sofá', 'Esquineras, sofás y sillones', '<path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3M3 11h18v5H3zM5 16v2M19 16v2"/>'], ['Comedores', 'Comedor', 'Mesas, sillas y bufeteros', '<path d="M4 9h16M6 9v9M18 9v9M9 9V6h6v3"/>'], ['Recámaras', 'Recámara', 'Camas, burós y cómodas', '<path d="M3 18V8M21 18v-5H3M3 13h18M7 13v-2h4v2"/>'], ['Colchones', 'Colchón o base', 'Bases y colchones', '<rect x="3" y="8" width="18" height="8" rx="2"/><path d="M3 12h18"/>']];
+const QS = {cat: null, bud: 20000, mode: null, w: '', size: null, tone: null, step: 0};
+const SIZES = [['chico', 'Espacio chico', 'Departamento o recámara pequeña', 180], ['mediano', 'Espacio mediano', 'Sala o comedor estándar', 240], ['grande', 'Espacio grande', 'Casa amplia o área abierta', 330]];
+const quiz = () => {
+ const q = $('quiz'), st = QS.step, dots = `<div class="qdots" aria-hidden="true">${[0, 1, 2, 3].map(i => `<i class="${i <= st ? 'on' : ''}"></i>`).join('')}</div>`;
+ const nav = (can, last) => `<div class="qnav"><button class="btn o" data-qb ${st ? '' : 'style="visibility:hidden"'}>Atrás</button><button class="btn" data-qn ${can ? '' : 'disabled style="opacity:.4"'}>${last ? 'Ver mis opciones' : 'Siguiente'}</button></div>`;
+ let h = '';
+ if (st === 0) h = `<div class="qstep"><h3>¿Qué estás buscando?</h3><p>Elige una opción.</p><div class="qopts">${QK.map(([k, n, d, ic]) => `<button class="qopt" data-cat="${k}" aria-pressed="${QS.cat === k}"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">${ic}</svg>${n}<small>${d}</small></button>`).join('')}</div>${nav(QS.cat, false)}</div>`;
+ if (st === 1) h = `<div class="qstep"><h3>¿Cuál es tu presupuesto?</h3><p>Precios con 50% de descuento ya aplicado.</p><div class="qbud" id="qbudv">${QS.bud >= 60000 ? 'Más de $60,000' : 'Hasta ' + money(QS.bud)}</div><input class="qrange" id="qbud" type="range" min="2000" max="60000" step="1000" value="${Math.min(QS.bud, 60000)}" aria-label="Presupuesto máximo"><div style="display:flex;justify-content:space-between;color:var(--mut);font-size:13px"><span>$2,000</span><span>$60,000 o más</span></div>${nav(true, false)}</div>`;
+ if (st === 2) h = `<div class="qstep"><h3>¿Qué espacio tienes?</h3><p>Si no tienes las medidas, no pasa nada: elige el tamaño aproximado.</p>
+ <div class="qrow"><button class="chip" data-mode="m" aria-pressed="${QS.mode === 'm'}">Sé mis medidas</button><button class="chip" data-mode="s" aria-pressed="${QS.mode === 's'}">No tengo medidas</button></div>
+ ${QS.mode === 'm' ? `<label class="qin">Ancho de la pared o del espacio<input id="qw" inputmode="numeric" placeholder="250" value="${esc(QS.w)}" aria-label="Ancho en centímetros"> cm</label>` : ''}
+ ${QS.mode === 's' ? `<div class="qopts" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px">${SIZES.map(([k, n, d]) => `<button class="qopt" data-size="${k}" aria-pressed="${QS.size === k}">${n}<small>${d}</small></button>`).join('')}</div>` : ''}
+ ${nav(QS.mode === 'm' ? +QS.w > 40 : QS.mode === 's' && QS.size, false)}</div>`;
+ if (st === 3) h = `<div class="qstep"><h3>¿Qué tono te gusta?</h3><p>Elige uno o deja "Cualquiera".</p><div class="qrow">${['Cualquiera', ...TONES.map(t => t[0])].map(t => `<button class="chip" data-tone="${t}" aria-pressed="${(QS.tone || 'Cualquiera') === t}">${t}</button>`).join('')}</div>${nav(true, true)}</div>`;
+ if (st === 4) {
+  const maxW = QS.mode === 'm' ? +QS.w : SIZES.find(x => x[0] === QS.size)[3];
+  const base = items().filter(p => p.type === QS.cat);
+  const ok = base.filter(p => p.p <= QS.bud && FOOT(p.t)[0] <= maxW && (!QS.tone || QS.tone === 'Cualquiera' || p.tones.includes(QS.tone))).sort((a, b) => b.p - a.p);
+  const near = ok.length ? [] : base.filter(p => FOOT(p.t)[0] <= maxW).sort((a, b) => a.p - b.p).slice(0, 4);
+  const list = (ok.length ? ok : near).slice(0, 8);
+  const sum = `${QK.find(x => x[0] === QS.cat)[1]} · ${QS.bud >= 60000 ? 'sin límite de presupuesto' : 'hasta ' + money(QS.bud)} · ${QS.mode === 'm' ? QS.w + ' cm' : SIZES.find(x => x[0] === QS.size)[1].toLowerCase()}${QS.tone && QS.tone !== 'Cualquiera' ? ' · ' + QS.tone.toLowerCase() : ''}`;
+  const wa = 'https://wa.me/5218123213715?text=' + encodeURIComponent(`Hola, busco: ${sum}. Me interesan: ${list.slice(0, 4).map(p => p.t).join(', ')}.`);
+  h = `<div class="qstep"><div style="display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap"><div><h3>${ok.length ? `Encontramos ${ok.length} opcion${ok.length === 1 ? '' : 'es'} para ti` : 'Nada exacto, pero estas se acercan'}</h3><p style="margin:0">${esc(sum)}${ok.length ? '' : ' · te mostramos las más económicas que caben'}</p></div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn o" data-qr>Empezar de nuevo</button><a class="btn" href="${wa}" target="_blank" rel="noopener">Mandar a un asesor por WhatsApp</a></div></div>
+  <div class="qres">${list.map(p => card(p).replace('<span class="pr">', `<span class="fitb">Cabe en tu espacio · aprox. ${FOOT(p.t)[0]} cm</span><span class="pr">`)).join('')}</div></div>`;
+ }
+ q.innerHTML = `<div class="qtop">${st < 4 ? `<span style="font-weight:600;color:var(--mut)">Paso ${st + 1} de 4</span>${dots}` : '<span style="font-weight:600;color:var(--mut)">Tus resultados</span>'}</div>` + h;
+ if (hasG) gsap.from('#quiz .qstep > *', {y: 14, opacity: 0, duration: .45, stagger: .05, ease: 'power2.out', clearProps: 'transform,opacity'});
+ const r = $('qbud'); if (r) r.oninput = () => { QS.bud = +r.value; if (QS.bud >= 60000) QS.bud = 999999; $('qbudv').textContent = QS.bud >= 60000 ? 'Más de $60,000' : 'Hasta ' + money(QS.bud); };
+ const w = $('qw'); if (w) { w.oninput = () => { QS.w = w.value.replace(/\D/g, '').slice(0, 4); w.value = QS.w; const n = q.querySelector('[data-qn]'); const ok = +QS.w > 40; n.disabled = !ok; n.style.opacity = ok ? '' : '.4'; }; w.focus(); }
+};
+$('quiz').addEventListener('click', e => {
+ const t = e.target.closest('button'); if (!t) return;
+ if (t.dataset.cat) { QS.cat = t.dataset.cat; QS.step = 1; return quiz(); }
+ if (t.dataset.mode) { QS.mode = t.dataset.mode; return quiz(); }
+ if (t.dataset.size) { QS.size = t.dataset.size; QS.step = 3; return quiz(); }
+ if (t.dataset.tone) { QS.tone = t.dataset.tone; t.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === t)); return; }
+ if ('qn' in t.dataset && !t.disabled) { QS.step++; quiz(); return scrollTo0($('encuentra'), -20); }
+ if ('qb' in t.dataset) { QS.step--; return quiz(); }
+ if ('qr' in t.dataset) { Object.assign(QS, {cat: null, bud: 20000, mode: null, w: '', size: null, tone: null, step: 0}); return quiz(); }
+});
+
 let homeFx = false;
 const initHome = () => {
  if (homeFx) return; homeFx = true;
  $('cats').innerHTML = [['Salas', 'sala-modular-vancouver-bronen-linen'], ['Comedores', 'comedor-karoo-6p-nogal'], ['Recámaras', 'recamara-marquis-con-base-okume'], ['Colchones', 'cama-bimba-ks-montana-gris']]
-  .map(([n, h]) => `<a class="cat" href="#catalogo" data-c="${n}" data-up><img src="${im(h, 0)}" alt="" loading="lazy"><span>${n}<small>${items().filter(p => p.type === n).length} productos</small></span></a>`).join('');
+  .map(([n, h]) => `<a class="cat" href="#catalogo" data-c="${n}" data-up><img src="${im(h, 0)}" alt="" loading="lazy"><span>${n}<small>${items().filter(p => p.type === n).length} producto${items().filter(p => p.type === n).length === 1 ? "" : "s"}</small></span></a>`).join('');
  $('chips').innerHTML = CATS.map(c => `<button class="chip" aria-pressed="${c === catSel}">${c}</button>`).join('');
  $('chips').querySelectorAll('button').forEach(b => b.onclick = () => setCat(b.textContent));
  $('fTone').innerHTML += TONES.map(([n]) => `<option>${n}</option>`).join('');
@@ -502,6 +572,7 @@ const initHome = () => {
  $('pills').innerHTML = S.map(s => `<button class="chip">${s[0]}</button>`).join('');
  $('pills').querySelectorAll('button').forEach((b, i) => b.onclick = () => pick(i)); pick(1);
  $('stores').innerHTML = STORES.map(([n, a, t]) => `<div class="store"><strong>${esc(n)}</strong><p>${esc(a)}</p><p class="tel">Tel. ${esc(t)}</p><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Blue Room ' + a)}" target="_blank" rel="noopener">Cómo llegar →</a></div>`).join('');
+ quiz();
  splitAll($('home')); upAll($('home'));
  if (!hasG) { $('ambientes').classList.add('static'); return; }
  cine($('cine'), '64% 47%', tl => tl.to('#cine .txt', {opacity: 0, y: -80, duration: .3}, .02).to('#cine .hint', {opacity: 0, duration: .08}, 0).to('#cine .t2', {opacity: 1, y: -16, duration: .2}, 1.02));

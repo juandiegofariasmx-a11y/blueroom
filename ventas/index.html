@@ -66,6 +66,8 @@ main{padding:28px;max-width:1440px}
 <nav id="nav" aria-label="Secciones">
 <a href="#inicio" data-r="inicio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10l8-6 8 6v10H4z"/></svg>Inicio</a>
 <a href="#vender" data-r="vender"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Vender<b id="navCart" hidden></b></a>
+<a href="#asistente" data-r="asistente"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Asistente</a>
+<a href="#espacio" data-r="espacio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h7v9M14 3v6h7"/></svg>Arma el espacio</a>
 <a href="#cotizaciones" data-r="cotizaciones" data-r2="notas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M10 12h6M10 16h6"/></svg>Pedidos<b id="navQ"></b></a>
 <a href="#existencias" data-r="existencias"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/></svg>Existencias</a>
 <a href="#entregas" data-r="entregas"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg>Entregas<b id="navE"></b></a>
@@ -85,7 +87,7 @@ main{padding:28px;max-width:1440px}
 </div>
 <div class="demo">Prototipo de propuesta. Productos, fotos y precios reales de blueroom.mx; clientes, folios, existencias y ventas son datos de ejemplo.</div>
 <main id="view"></main>
-<nav class="tabbar" aria-label="Navegación"><a href="#inicio" data-r="inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10l8-6 8 6v10H4z"/></svg>Inicio</a><a href="#vender" data-r="vender"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Vender</a><button id="tbSearch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Buscar</button><a href="#cotizaciones" data-r="cotizaciones" data-r2="notas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M10 12h6M10 16h6"/></svg>Pedidos</a><button id="tbMore"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Más</button></nav>
+<nav class="tabbar" aria-label="Navegación"><a href="#inicio" data-r="inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10l8-6 8 6v10H4z"/></svg>Inicio</a><a href="#vender" data-r="vender"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Vender</a><a href="#asistente" data-r="asistente"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>Asistente</a><a href="#cotizaciones" data-r="cotizaciones" data-r2="notas"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M10 12h6M10 16h6"/></svg>Pedidos</a><button id="tbMore"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Más</button></nav>
 <button class="tbar" id="tbar" hidden></button>
 </div>
 </div>
@@ -191,6 +193,50 @@ tr:last-child td{border-bottom:0}tbody tr{cursor:pointer}tbody tr:hover{backgrou
 .day header b{font-family:var(--f2)}.day .it{margin:8px;padding:10px;border-radius:8px;background:var(--tile);font-size:12px;cursor:pointer}.day .it b{display:block;font-size:13px}
 @media(max-width:1000px){.days{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.btn.big{min-height:54px;font-size:16px;padding:0 22px}
+.go{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.go a{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:var(--ink);min-height:76px}
+.go a:hover{border-color:var(--ink)}.go a span{width:44px;height:44px;border-radius:12px;background:var(--blue2);color:var(--blue);display:grid;place-items:center;flex:none}
+.go b{display:block;font:600 16px var(--f2)}.go small{color:var(--mut)}
+.asis{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.asis textarea{flex:1 1 320px;min-height:64px;border:1.5px solid var(--ink);border-radius:14px;padding:16px;font:500 17px Manrope,sans-serif;resize:none;background:var(--card)}
+.und{margin:6px 0 14px;color:var(--mut)}.und b{display:inline-block;background:var(--blue2);color:var(--blue);border-radius:999px;padding:3px 10px;margin:0 4px 4px 0;font-size:13px}
+.asr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.aso{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative;display:flex;flex-direction:column}
+.aso:first-child{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+.aso .rk{position:absolute;top:12px;left:12px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px}.aso:first-child .rk{background:var(--blue)}
+.aso>img{width:100%;aspect-ratio:4/3;object-fit:contain;background:var(--tile);padding:8%}
+.aso .ab{padding:16px;display:flex;flex-direction:column;flex:1}.aso h3{font-size:16px}
+.aso ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:6px;font-size:13px}.aso li{padding-left:22px;position:relative}
+.aso li::before{content:"";position:absolute;left:2px;top:4px;width:12px;height:7px;border-left:2px solid var(--ok);border-bottom:2px solid var(--ok);rotate:-45deg}
+.aso li.no{color:var(--bad)}.aso li.no::before{border-color:var(--bad)}
+.pitch{background:var(--tile);border-radius:10px;padding:10px 12px;font-size:13px;margin:0 0 14px}.pitch span{display:block;font-size:11px;font-weight:700;color:var(--mut);margin-bottom:3px}
+.ab2{display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin-top:auto}
+.asempty{background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:30px;text-align:center;color:var(--mut)}.asempty svg{color:var(--blue)}
+.esp{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+.rctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:30px}
+.stp{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 6px 4px 12px}.stp span{color:var(--mut);font-size:13px;margin-right:2px}
+.stp button{width:40px;height:40px;border:0;border-radius:8px;background:var(--tile);font-size:20px;cursor:pointer}.stp b{min-width:54px;text-align:center}
+.room{position:relative;width:100%;background-color:#fff;background-image:linear-gradient(#ECE9E2 1px,transparent 1px),linear-gradient(90deg,#ECE9E2 1px,transparent 1px);border:3px solid var(--ink);border-radius:4px;touch-action:none;user-select:none;overflow:visible}
+.room.stat{pointer-events:none}
+.pz{position:absolute;background:rgba(36,63,219,.1);border:2px solid var(--blue);border-radius:6px;cursor:grab;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+.pz img{position:absolute;inset:4%;width:92%;height:92%;object-fit:contain;opacity:.55;pointer-events:none}
+.pz span{position:relative;font-size:11px;font-weight:700;text-align:center;line-height:1.15;background:rgba(255,255,255,.85);border-radius:4px;padding:2px 4px;pointer-events:none}.pz small{display:block;font-weight:500;color:var(--mut)}
+.pz.sel{border-width:3px;box-shadow:0 0 0 3px rgba(36,63,219,.25);z-index:2}.pz.bad{border-color:var(--bad);background:rgba(180,35,24,.1)}
+.rlab{position:absolute;font-size:12px;font-weight:700;color:var(--mut)}.rw{top:-24px;left:50%;translate:-50% 0}.rl{right:-8px;top:50%;translate:100% -50%;writing-mode:vertical-rl}
+.stat{margin:10px 0 0;font-weight:600}.stat.g{color:var(--ok)}.stat.b{color:var(--bad)}
+.selbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--blue);border-radius:12px;padding:10px;margin-top:10px}.selbar img{width:44px;height:44px;object-fit:contain;background:var(--tile);border-radius:8px}.selbar small{display:block;color:var(--mut)}
+.espside{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;position:sticky;top:96px}.espside h3{font-size:16px;margin-bottom:6px}.espside .row{padding:10px 0}
+.phone{max-width:400px;margin:0 auto;border:10px solid #121318;border-radius:44px;background:#121318;box-shadow:0 30px 80px rgba(0,0,0,.18)}
+.pscr{background:#F5F4F1;border-radius:34px;overflow:hidden;min-height:600px}
+.phd{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:18px 20px;border-bottom:1px solid var(--line)}.phd img{height:34px}.phd small{color:var(--mut);font-weight:600}
+.pin{padding:18px}.pin .hi{font:600 22px/1.2 var(--f2);margin:0 0 4px}.pin .sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+.pit{display:flex;gap:12px;background:#fff;border-radius:14px;padding:10px;margin-bottom:8px}.pit img{width:84px;height:84px;object-fit:contain;background:var(--tile);border-radius:10px;padding:6px;flex:none}.pit b{font-size:14px}.pit small{display:block;color:var(--ok);font-weight:600;margin:2px 0 4px}.pit s{color:var(--mut);font-size:12px}
+.pin .lbl{font-weight:700;font-size:13px;margin:16px 0 22px}
+@media(max-width:1000px){.asr{grid-template-columns:minmax(0,1fr)}.esp{grid-template-columns:minmax(0,1fr)}.espside{position:static}.go{grid-template-columns:minmax(0,1fr)}.aso{flex-direction:row}.aso>img{width:38%;aspect-ratio:auto;object-fit:contain}}
+@media(max-width:560px){.aso{flex-direction:column}.aso>img{width:100%;aspect-ratio:16/10}.phone{border:0;border-radius:0;box-shadow:none;margin:0 -16px;background:none}.pscr{border-radius:0}.rl{display:none}.asis .btn{width:100%}}
+</style>
 <div class="drawer" id="drawer"><div class="bg" data-close></div><aside role="dialog" aria-label="Detalle"><div class="dh"><h2 id="dT" style="font-size:20px"></h2><button class="x" data-close aria-label="Cerrar">×</button></div><div class="db" id="dB"></div><div class="df" id="dF"></div></aside></div>
 <div class="pal" id="pal" role="dialog" aria-label="Búsqueda global"><div class="box"><input id="palIn" placeholder="Busca producto, clave, cliente o folio…" autocomplete="off" aria-label="Buscar"><div class="res" id="palRes"></div></div></div>
 <div class="toast" id="toast" role="status"></div>
@@ -237,6 +283,7 @@ const vInicio = () => {
  const mes = N.reduce((s, n) => s + n.tot, 0) + 186430, cuota = 420000, open = Q.filter(q => q.st !== 'Cerrada'), rate = Math.round(Q.filter(q => q.st === 'Cerrada').length / Q.length * 100);
  const prog = N.filter(n => n.ent === 'Programada');
  return `<div class="ph"><div><h1>Buenas tardes, Juan</h1><p>Jueves 10 de diciembre · Sucursal VAL</p></div><a class="btn" href="#vender">+ Nueva venta</a></div>
+ <div class="go"><a href="#asistente"><span>${ic('spark')}</span><div><b>Atender a un cliente</b><small>Dime qué busca y te doy 3 opciones</small></div></a><a href="#espacio"><span>${ic('plan')}</span><div><b>Arma el espacio</b><small>¿Le cabe? Míralo a escala</small></div></a><a href="#vender"><span>${ic('cart')}</span><div><b>Vender</b><small>Catálogo y ticket</small></div></a></div>
  <div class="kpis">
  <div class="kpi"><small>Mis ventas de diciembre</small><b>${money(mes)}</b><small>${Math.round(mes / cuota * 100)}% de tu cuota de ${money(cuota)}</small><div class="bar"><i style="width:${Math.min(100, mes / cuota * 100)}%"></i></div></div>
  <div class="kpi"><small>Cotizaciones por cerrar</small><b>${open.length}</b><small>${money(open.reduce((s, q) => s + q.tot, 0))} en juego</small></div>
@@ -294,7 +341,7 @@ const ticket = () => {
  const lista = cart.reduce((s, x) => s + x.p.c * x.q, 0), sub = cart.reduce((s, x) => s + x.p.p * x.q, 0), arma = cart.length >= 3 ? Math.round(sub * .05) : 0, env = svc.env && cart.length ? 590 : 0, total = sub - arma + env;
  $('tot').innerHTML = `<div class="l"><span>Precio de lista</span><span class="num">${money(lista)}</span></div><div class="l d"><span>Descuento 50%</span><span class="num">−${money(lista - sub)}</span></div>${arma ? `<div class="l d"><span>Arma tu espacio 5%</span><span class="num">−${money(arma)}</span></div>` : cart.length ? `<small>Agrega ${3 - cart.length} producto${3 - cart.length > 1 ? 's' : ''} distinto${3 - cart.length > 1 ? 's' : ''} más para el 5% extra</small>` : ''}${env ? `<div class="l"><span>Entrega a domicilio</span><span class="num">${money(env)}</span></div>` : ''}
  <div class="l g"><span>Total</span><span class="num">${money(total)}</span></div><small>IVA incluido: ${money(total - total / 1.16)}</small>
- <div class="acts"><button class="btn o" id="saveQ" ${cart.length ? '' : 'disabled'}>Guardar cotización</button><button class="btn" id="pay" ${cart.length ? '' : 'disabled'}>Cobrar ${cart.length ? money(total) : ''}</button></div>`;
+ <div class="acts"><button class="btn o" id="saveQ" ${cart.length ? '' : 'disabled'}>Guardar cotización</button><button class="btn" id="pay" ${cart.length ? '' : 'disabled'}>Cobrar ${cart.length ? money(total) : ''}</button></div>${cart.length ? `<div class="acts" style="grid-template-columns:1fr 1fr"><a class="btn o" href="#espacio">${ic('plan', 18)}Ver en el espacio</a><a class="btn o" href="#cliente">${ic('phone', 18)}Mandar al cliente</a></div>` : ''}`;
  $('saveQ').onclick = () => toast(client ? 'Cotización guardada y lista para enviar por WhatsApp (ejemplo).' : 'Agrega un cliente para guardar la cotización.');
  $('pay').onclick = () => client ? openPay(total) : (toast('Agrega el cliente antes de cobrar.'), pickClient());
  navUpd();
@@ -418,11 +465,143 @@ addEventListener('keydown', e => {
 });
 $('mBtn').onclick = () => $('side').classList.toggle('on');
 $('tbMore').onclick = () => $('side').classList.toggle('on');
-$('tbSearch').onclick = openPal;
+
 $('tbar').onclick = () => $('ticket') && $('ticket').scrollIntoView({behavior: 'smooth'});
 $('suc').innerHTML = STORES.slice(0, 10).map(s => `<option>${s}</option>`).join('');
 
-const R = {inicio: vInicio, vender: vVender, cotizaciones: vCot, notas: vNotas, existencias: vEx, entregas: vEnt, traslados: vTr, reportes: vRep, propuesta: vBA};
+// ---------- Medidas aproximadas y tonos
+const FOOT = t => { t = t.toLowerCase();
+ const r = [[/esquinera/, 280, 200], [/modular/, 300, 160], [/sof[aá] cama/, 200, 95], [/love seat/, 160, 90], [/reclinable/, 90, 95], [/sof[aá]/, 220, 90], [/sill[oó]n/, 80, 80], [/set de 2 mesas/, 80, 80], [/mesa de centro/, 110, 60], [/centro de tv/, 180, 45], [/bufetero/, 160, 45], [/para 8|bruselas/, 220, 100], [/para 6|6p|6 personas|dali|alejandr/, 180, 90], [/para 4|4p|4 personas|holland|armida/, 120, 80], [/jacob|liam|corey/, 45, 45], [/banco/, 140, 40], [/silla/, 50, 55], [/rec[aá]mara|cama|neruda|marquis/, 200, 210], [/cabecera/, 200, 12], [/bur[oó]/, 50, 40], [/c[oó]moda/, 120, 45], [/espejo/, 80, 5], [/escritorio/, 120, 60], [/base/, 140, 190]];
+ for (const [re, w, d] of r) if (re.test(t)) return [w, d]; return [100, 60]; };
+const TONES = [['Madera', /nogal|parota|tzalam|okume|madera|pino/i], ['Gris', /gris|plata|charcoal|steel|pebble/i], ['Beige y claros', /beige|white|blanc|linen|capuchino|flax|sparta|daca|late|claro/i], ['Café', /caf[eé]|coffee|moca|chocolate/i], ['Negro', /negro|ebony|black/i]];
+const addCart = (p, n = 1) => { const ex = cart.find(x => x.p === p); ex ? ex.q += n : cart.push({p, q: n}); navUpd(); };
+const ICO = {
+ spark: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+ plan: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 12h7v9M14 3v6h7"/>',
+ phone: '<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+ cart: '<path d="M12 5v14M5 12h14"/>'
+};
+const ic = (k, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">${ICO[k]}</svg>`;
+
+// ---------- Asistente
+let asQ = '';
+const EXQ = ['Sala gris para 2.5 m, unos $20 mil', 'Comedor para 6 en nogal, hasta $15 mil', 'Recámara King en tono claro', 'Sillón reclinable, menos de $8 mil'];
+const parseAsk = txt => {
+ const t = norm(txt);
+ const type = /sala|sofa|sillon|love|esquinera|modular|reclin/.test(t) ? 'Salas' : /comedor|mesa|silla|bufetero|banco/.test(t) ? 'Comedores' : /recamara|cama|buro|cabecera|comoda|king|queen/.test(t) ? 'Recámaras' : /colchon|base/.test(t) ? 'Colchones' : null;
+ let bud = null; const m = t.match(/(\d+(?:[.,]\d+)?)\s*(mil|k)\b/); if (m) bud = parseFloat(m[1].replace(',', '.')) * 1000; else { const m2 = t.match(/\$\s*(\d{1,3}(?:[,.]\d{3})+|\d{4,6})/) || t.match(/\b(\d{4,6})\b(?!\s*cm)/); if (m2) bud = +m2[1].replace(/[,.]/g, ''); }
+ let w = null; const mw = t.match(/(\d+(?:[.,]\d+)?)\s*(m|metros|mts)\b/); if (mw) w = Math.round(parseFloat(mw[1].replace(',', '.')) * 100); const mc = t.match(/(\d{2,3})\s*(cm|centimetros)/); if (mc) w = +mc[1];
+ const mp = t.match(/para\s*(\d+)(?![.,]?\d|\s*(m|metros|mts|cm)\b)/); const pers = mp ? +mp[1] : null;
+ const tone = (TONES.find(([, re]) => re.test(t)) || [])[0] || null;
+ const kw = /reclin/.test(t) ? /reclinable/i : /sillon/.test(t) ? /sill[oó]n/i : /esquinera/.test(t) ? /esquinera/i : /sofa cama/.test(t) ? /sof[aá] cama/i : /\bsilla/.test(t) && !/comedor/.test(t) ? /silla/i : type === 'Comedores' && /mesa|comedor/.test(t) ? /mesa|comedor/i : type === 'Recámaras' ? /cama|rec[aá]mara|neruda|marquis/i : type === 'Salas' && /sala|sofa/.test(t) ? /sala|sof[aá]/i : null;
+ return {type, bud, w, pers, tone, kw};
+};
+const assist = txt => {
+ const q = parseAsk(txt);
+ const sc = P.map(p => {
+  if (q.type && p.type !== q.type) return null;
+  let s = 0; const why = []; const fw = FOOT(p.t)[0];
+  if (q.kw) s += q.kw.test(p.t) ? 5 : -4;
+  if (q.pers) { const re = new RegExp(`${q.pers}\\s*p\\b|para ${q.pers}|${q.pers} personas`, 'i'); if (re.test(p.t)) { s += 3; why.push(`Para ${q.pers} personas`); } }
+  if (q.tone) { if (p.tones.includes(q.tone)) { s += 3; why.push(`Tono ${q.tone.toLowerCase()}, como lo pidió`); } else s -= 1; }
+  if (q.bud) { if (p.p <= q.bud) { s += 3; why.push(q.bud - p.p >= 500 ? `Queda ${money(q.bud - p.p)} abajo de su presupuesto` : 'Justo en su presupuesto'); } else { s -= 4; why.push(`Se pasa ${money(p.p - q.bud)} de su presupuesto`); } }
+  if (q.w) { if (fw <= q.w) { s += 3; why.push(`Cabe: mide aprox. ${fw} cm de sus ${q.w} cm`); } else { s -= 5; why.push(`Mide aprox. ${fw} cm: no cabe en ${q.w} cm`); } }
+  if (p.stk.VAL > 0) { s += 2; why.push(`Hay ${p.stk.VAL} en VAL: se lo lleva hoy`); } else if (p.stk['CEDIS Norte'] > 0) { s += 1; why.push('En CEDIS: entrega en unos 3 días'); } else why.push('Hay que pedir traslado de otra tienda');
+  return {p, s, why};
+ }).filter(Boolean).sort((a, b) => b.s - a.s || a.p.p - b.p.p).slice(0, 3);
+ return {q, sc};
+};
+const vAsis = () => {
+ const r = asQ ? assist(asQ) : null;
+ const und = r ? [r.q.type, r.q.bud && 'hasta ' + money(r.q.bud), r.q.w && r.q.w + ' cm', r.q.pers && 'para ' + r.q.pers, r.q.tone].filter(Boolean) : [];
+ return `<div class="ph"><div><h1>Asistente</h1><p>Escribe lo que pide tu cliente, como se lo dirías a un compañero.</p></div></div>
+ <form class="asis" id="asF"><textarea id="asIn" rows="2" placeholder="Ej. Sala gris para 2.5 m, unos $20 mil" aria-label="Qué busca tu cliente">${esc(asQ)}</textarea><button class="btn big" type="submit">${ic('spark', 20)}Buscar opciones</button></form>
+ <div class="chips" id="asEx">${EXQ.map(x => `<button class="chip" type="button">${esc(x)}</button>`).join('')}</div>
+ ${r ? `<p class="und">Entendí: ${und.length ? und.map(u => `<b>${esc(u)}</b>`).join('') : '<b>cualquier producto</b>'}</p>
+ <div class="asr">${r.sc.length ? r.sc.map((o, i) => `<article class="aso"><div class="rk">${i === 0 ? 'Mejor opción' : 'Opción ' + (i + 1)}</div><img src="${img(o.p)}" alt=""><div class="ab"><h3>${esc(o.p.t)}</h3><div class="price2" style="margin:6px 0 10px"><b style="font-size:24px">${money(o.p.p)}</b><s>${money(o.p.c)}</s></div>
+ <ul>${o.why.map(w => `<li class="${/no cabe|Se pasa|traslado/.test(w) ? 'no' : ''}">${esc(w)}</li>`).join('')}</ul>
+ ${o.p.d ? `<p class="pitch"><span>Dile al cliente</span>“${esc(o.p.d.split(/(?<=\.)\s/)[0])}”</p>` : ''}
+ <div class="ab2"><button class="btn" data-asadd="${o.p.h}">Agregar al ticket</button><button class="btn o" data-asex="${o.p.h}">Existencias</button></div></div></article>`).join('') : '<p class="empty">No encontré productos. Prueba con otras palabras.</p>'}</div>` : `<div class="asempty">${ic('spark', 34)}<p>El asistente propone las 3 mejores opciones y te dice por qué: si cabe, si entra en el presupuesto y si hay existencia para llevárselo hoy.</p></div>`}`;
+};
+
+// ---------- Arma el espacio
+const room = {w: 450, l: 380};
+let pos = {}, selK = null;
+const pieces = () => { const out = []; cart.forEach(x => { for (let i = 0; i < Math.min(x.q, 8); i++) { const k = x.p.h + '#' + i; const [w, d] = FOOT(x.p.t); if (!pos[k]) pos[k] = {x: 0, y: 0, rot: 0, w, d, nw: true}; out.push({k, p: x.p, ...pos[k]}); } }); return out; };
+const dims = o => o.rot % 180 ? [o.d, o.w] : [o.w, o.d];
+const arrange = () => {
+ const placed = [], M = 20;
+ const hit = (x, y, w, d) => placed.some(p => x < p.x + p.w + M && x + w + M > p.x && y < p.y + p.d + M && y + d + M > p.y);
+ pieces().sort((a, b) => b.w * b.d - a.w * a.d).forEach(o => { const s = pos[o.k]; let done = false;
+  for (const rot of [0, 90]) { s.rot = rot; const [w, d] = dims(s);
+   for (let y = 20; y + d <= room.l - 10 && !done; y += 10) for (let x = 20; x + w <= room.w - 10; x += 10) if (!hit(x, y, w, d)) { s.x = x; s.y = y; placed.push({x, y, w, d}); done = true; break; }
+   if (done) break; }
+  if (!done) { s.rot = 0; s.x = 20; s.y = room.l - s.d; }
+  s.nw = false; });
+};
+const issues = () => { const ps = pieces(); const bad = new Set();
+ ps.forEach(a => { const [aw, ad] = dims(a); if (a.x < 0 || a.y < 0 || a.x + aw > room.w || a.y + ad > room.l) bad.add(a.k);
+  ps.forEach(b => { if (a.k >= b.k) return; const [bw, bd] = dims(b); if (a.x < b.x + bw && a.x + aw > b.x && a.y < b.y + bd && a.y + ad > b.y && !/cabecera|espejo/i.test(a.p.t + b.p.t)) { bad.add(a.k); bad.add(b.k); } }); });
+ return bad; };
+const planHtml = (stat) => { const ps = pieces(), bad = issues();
+ return `<div class="room ${stat ? 'stat' : ''}" id="${stat ? '' : 'room'}" style="aspect-ratio:${room.w}/${room.l};background-size:${50 / room.w * 100}% ${50 / room.l * 100}%">${ps.map(o => { const [w, d] = dims(o); return `<div class="pz ${bad.has(o.k) ? 'bad' : ''} ${selK === o.k && !stat ? 'sel' : ''}" data-k="${o.k}" style="left:${o.x / room.w * 100}%;top:${o.y / room.l * 100}%;width:${w / room.w * 100}%;height:${Math.max(d, 18) / room.l * 100}%"><img src="${img(o.p)}" alt=""><span>${esc(o.p.t.split(' · ')[0])}<small>${w}×${d}</small></span></div>`; }).join('')}<div class="rlab rw">${(room.w / 100).toFixed(1)} m</div><div class="rlab rl">${(room.l / 100).toFixed(1)} m</div></div>`; };
+const vEsp = () => { if (pieces().some(o => pos[o.k].nw)) arrange(); const ps = pieces(), bad = issues(), area = ps.reduce((s, o) => s + o.w * o.d, 0) / (room.w * room.l) * 100;
+ const sel = ps.find(o => o.k === selK);
+ return `<div class="ph"><div><h1>Arma el espacio</h1><p>Pon las medidas del cuarto de tu cliente y acomoda los muebles. Arrastra para mover; toca para girar o quitar.</p></div></div>
+ <div class="esp"><div>
+ <div class="rctl"><div class="stp"><span>Ancho</span><button data-rm="w" data-d="-10" aria-label="Menos ancho">−</button><b>${(room.w / 100).toFixed(1)} m</b><button data-rm="w" data-d="10" aria-label="Más ancho">+</button></div><div class="stp"><span>Largo</span><button data-rm="l" data-d="-10" aria-label="Menos largo">−</button><b>${(room.l / 100).toFixed(1)} m</b><button data-rm="l" data-d="10" aria-label="Más largo">+</button></div><button class="btn o" id="arr">Acomodar solo</button></div>
+ ${ps.length ? planHtml(false) : `<div class="room" style="aspect-ratio:${room.w}/${room.l};display:grid;place-items:center;background-size:${50 / room.w * 100}% ${50 / room.l * 100}%"><div style="text-align:center;padding:20px"><p style="font-weight:600;margin:0 0 12px">Agrega muebles para verlos en el cuarto</p><button class="btn" id="demoSp">Probar con una sala</button></div></div>`}
+ <p class="stat ${bad.size ? 'b' : 'g'}">${ps.length ? (bad.size ? `${bad.size} mueble${bad.size > 1 ? 's' : ''} se enciman o se salen del cuarto` : `Todo cabe · ocupa ${Math.round(area)}% del piso`) : 'Cuadrícula de 50 cm'}</p>
+ ${sel ? `<div class="selbar"><img src="${img(sel.p)}" alt=""><div style="flex:1"><b>${esc(sel.p.t)}</b><small>Aprox. ${sel.w} × ${sel.d} cm</small></div><button class="btn o" data-act2="rot">Girar</button><button class="btn o" data-act2="del">Quitar</button></div>` : ''}
+ </div><aside class="espside"><h3>Muebles en el cuarto</h3>
+ ${ps.length ? cart.map(x => `<div class="row"><img class="thumb" src="${img(x.p)}" alt=""><div class="t"><div style="font-size:13px">${esc(x.p.t)}</div><small>${x.q} × ${money(x.p.p)}</small></div></div>`).join('') : '<p class="empty" style="padding:16px">Aún no hay muebles.</p>'}
+ <button class="btn o" id="addSp" style="width:100%;margin:12px 0">+ Agregar mueble</button>
+ ${ps.length ? `<div class="tot" style="border-radius:10px">${totHtml()}</div><div class="acts" style="margin-top:10px"><a class="btn o" href="#vender">Ir al ticket</a><a class="btn" href="#cliente">Mandar al cliente</a></div>` : ''}
+ <p style="font-size:12px;color:var(--mut);margin:12px 0 0">Medidas aproximadas según el tipo de mueble. Confírmalas con el plano de cada producto antes de cerrar la venta.</p></aside></div>`; };
+const totals = () => { const lista = cart.reduce((s, x) => s + x.p.c * x.q, 0), sub = cart.reduce((s, x) => s + x.p.p * x.q, 0), arma = cart.length >= 3 ? Math.round(sub * .05) : 0, env = svc.env && cart.length ? 590 : 0; return {lista, sub, arma, env, total: sub - arma + env}; };
+const totHtml = () => { const t = totals(); return `<div class="l"><span>Precio de lista</span><span class="num">${money(t.lista)}</span></div><div class="l d"><span>Descuento 50%</span><span class="num">−${money(t.lista - t.sub)}</span></div>${t.arma ? `<div class="l d"><span>Arma tu espacio 5%</span><span class="num">−${money(t.arma)}</span></div>` : ''}${t.env ? `<div class="l"><span>Entrega a domicilio</span><span class="num">${money(t.env)}</span></div>` : ''}<div class="l g"><span>Total</span><span class="num">${money(t.total)}</span></div>`; };
+const bindEsp = () => {
+ view.querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { const k = b.dataset.rm; room[k] = Math.min(1200, Math.max(150, room[k] + +b.dataset.d)); render(); });
+ $('arr').onclick = () => { arrange(); render(); };
+ if ($('demoSp')) $('demoSp').onclick = () => { ['sala-esquinera-litibu-kirby-white', 'mesa-de-centro-mallory-nogal', 'sillon-olmos-girano-capuchino', 'centro-de-tv-denzel-okume-nogal'].forEach(h => { const p = P.find(x => x.h === h); if (p) addCart(p); }); if (!client) client = 'Cliente de ejemplo'; render(); };
+ $('addSp').onclick = () => openDrawer('Agregar mueble', `<input class="fin" id="spIn" placeholder="Busca por nombre" style="width:100%;min-height:48px"><div class="pg" id="spRes" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>`, '', () => {
+  const draw = () => { const w = norm($('spIn').value).split(/\s+/).filter(Boolean); $('spRes').innerHTML = P.filter(p => w.every(x => norm(p.t).includes(x))).slice(0, 12).map(p => `<button class="pcard" data-spadd="${p.h}"><img src="${img(p)}" alt=""><span class="nm">${esc(p.t)}</span><span class="cl">Aprox. ${FOOT(p.t).join(' × ')} cm</span></button>`).join(''); };
+  $('spIn').oninput = draw; draw();
+  $('spRes').onclick = e => { const b = e.target.closest('[data-spadd]'); if (b) { addCart(P.find(x => x.h === b.dataset.spadd)); closeDrawer(); render(); } };
+ });
+ view.querySelectorAll('[data-act2]').forEach(b => b.onclick = () => { const s = pos[selK]; if (!s) return;
+  if (b.dataset.act2 === 'rot') { s.rot = (s.rot + 90) % 360; }
+  else { const h = selK.split('#')[0], x = cart.find(c => c.p.h === h); if (x) { x.q--; if (x.q < 1) cart.splice(cart.indexOf(x), 1); } Object.keys(pos).filter(k => k.startsWith(h + '#')).forEach(k => delete pos[k]); selK = null; }
+  render(); });
+ const roomEl = $('room'); if (!roomEl) return;
+ let drag = null;
+ roomEl.addEventListener('pointerdown', e => { const el = e.target.closest('.pz'); if (!el) { if (selK) { selK = null; render(); } return; } e.preventDefault(); const s = pos[el.dataset.k], sc = roomEl.clientWidth / room.w; drag = {el, k: el.dataset.k, sx: e.clientX, sy: e.clientY, ox: s.x, oy: s.y, sc, moved: false}; el.setPointerCapture(e.pointerId); });
+ roomEl.addEventListener('pointermove', e => { if (!drag) return; const dx = (e.clientX - drag.sx) / drag.sc, dy = (e.clientY - drag.sy) / drag.sc; if (Math.abs(dx) + Math.abs(dy) > 4) drag.moved = true; const s = pos[drag.k]; s.x = Math.round((drag.ox + dx) / 5) * 5; s.y = Math.round((drag.oy + dy) / 5) * 5; drag.el.style.left = s.x / room.w * 100 + '%'; drag.el.style.top = s.y / room.l * 100 + '%'; });
+ const up = () => { if (!drag) return; const k = drag.k, moved = drag.moved; drag = null; if (!moved) selK = selK === k ? null : k; render(); };
+ roomEl.addEventListener('pointerup', up); roomEl.addEventListener('pointercancel', up);
+};
+
+// ---------- Vista del cliente
+const vCli = () => { const t = totals(), f = 'VAL-' + (50006830 + cart.length * 7);
+ if (!cart.length) return `<div class="ph"><div><h1>Mandar al cliente</h1><p>Agrega productos al ticket para generar la cotización del cliente.</p></div></div><a class="btn" href="#vender">Ir a vender</a>`;
+ return `<div class="ph"><div><h1>Mandar al cliente</h1><p>Así la ve tu cliente en su celular. Se manda por WhatsApp con un enlace.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn o" id="cpL">Copiar enlace</button><button class="btn" id="waL" style="background:#1FAF54">Enviar por WhatsApp</button></div></div>
+ <div class="phone"><div class="pscr">
+ <div class="phd"><img src="img/logo.png" alt="Blue Room"><small>${f}</small></div>
+ <div class="pin"><p class="hi">Hola${client ? ' ' + esc(client.split(' ')[0]) : ''}, esta es tu cotización</p><p class="sub">Te atendió Juan · Sucursal VAL · Precios válidos por 7 días</p>
+ ${cart.map(x => `<div class="pit"><img src="${img(x.p)}" alt=""><div><b>${esc(x.p.t)}</b><small>${x.q > 1 ? x.q + ' piezas · ' : ''}${x.p.stk.VAL > 0 ? 'Disponible' : 'Entrega programada'}</small><div><b>${money(x.p.p * x.q)}</b> <s>${money(x.p.c * x.q)}</s></div></div></div>`).join('')}
+ ${pieces().length ? `<p class="lbl">Así queda en tu espacio (${(room.w / 100).toFixed(1)} × ${(room.l / 100).toFixed(1)} m)</p>${planHtml(true)}` : ''}
+ <div class="tot" style="border-radius:12px;margin-top:14px">${totHtml()}<small>IVA incluido · ${svc.env ? 'Entrega a domicilio' : 'Recoges en tienda'}</small></div>
+ <button class="btn big" id="apt" style="width:100%;margin-top:14px">Apartar mi pedido</button>
+ <button class="btn o big" id="wJ" style="width:100%;margin-top:8px">Escribir a Juan por WhatsApp</button>
+ <p class="sub" style="text-align:center;margin-top:14px">Blue Room · 10 tiendas en Nuevo León y Coahuila</p></div></div></div>`; };
+const bindCli = () => { if (!$('waL')) return;
+ $('waL').onclick = () => toast('Se abre WhatsApp con el mensaje y el enlace de la cotización (ejemplo).');
+ $('cpL').onclick = () => toast('Enlace copiado (ejemplo).');
+ $('apt').onclick = () => toast('Aquí el cliente paga su anticipo en línea (ejemplo).');
+ $('wJ').onclick = () => toast('El cliente abre WhatsApp directo con su vendedor (ejemplo).');
+};
+
+const R = {asistente: vAsis, espacio: vEsp, cliente: vCli, inicio: vInicio, vender: vVender, cotizaciones: vCot, notas: vNotas, existencias: vEx, entregas: vEnt, traslados: vTr, reportes: vRep, propuesta: vBA};
 const render = () => {
  const r = (location.hash || '#inicio').slice(1), fn = R[r] || vInicio;
  view.innerHTML = fn();
@@ -440,6 +619,17 @@ const render = () => {
   $('sEnv').onchange = e => { svc.env = e.target.checked; ticket(); }; $('sArm').onchange = e => { svc.arm = e.target.checked; ticket(); };
   if (!matchMedia('(max-width:900px)').matches) $('sIn').focus();
  }
+ if (r === 'asistente') {
+  const go = () => { asQ = $('asIn').value.trim(); if (asQ) render(); };
+  $('asF').onsubmit = e => { e.preventDefault(); go(); };
+  $('asIn').onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); go(); } };
+  $('asEx').onclick = e => { const b = e.target.closest('button'); if (b) { asQ = b.textContent; render(); } };
+  view.querySelectorAll('[data-asadd]').forEach(b => b.onclick = () => { addCart(P.find(x => x.h === b.dataset.asadd)); toast('Agregado al ticket.'); b.textContent = 'Agregado ✓'; });
+  view.querySelectorAll('[data-asex]').forEach(b => b.onclick = () => { exP = P.find(x => x.h === b.dataset.asex); location.hash = 'existencias'; });
+  if (!asQ && !matchMedia('(max-width:900px)').matches) $('asIn').focus();
+ }
+ if (r === 'espacio') bindEsp();
+ if (r === 'cliente') bindCli();
  if (r === 'cotizaciones') $('qseg').onclick = e => { const b = e.target.closest('button'); if (b) { qf = b.dataset.k; render(); } };
  if (r === 'existencias') {
   $('exIn').oninput = e => { const w = norm(e.target.value).split(/\s+/).filter(Boolean); $('exRes').innerHTML = w.length ? P.filter(p => w.every(x => norm(p.t + ' ' + p.clave).includes(x))).slice(0, 6).map(p => `<button class="pcard" data-exp="${p.h}"><img src="${img(p)}" alt=""><span class="nm">${esc(p.t)}</span>${stkTxt(p)}</button>`).join('') : ''; };
@@ -452,10 +642,11 @@ const render = () => {
  if (r === 'reportes') $('cierre').onclick = () => toast('Se genera el cierre del día (ejemplo).');
  view.querySelectorAll('[data-q]').forEach(el => { if (el.tagName !== 'BUTTON') el.onclick = () => showQ(el.dataset.q); });
  view.querySelectorAll('[data-n]').forEach(el => el.onclick = () => showN(el.dataset.n));
- navUpd(); scrollTo(0, 0);
+ navUpd(); if (r !== lastR) scrollTo(0, 0); lastR = r;
 };
+let lastR = null;
 addEventListener('hashchange', render);
-fetch('data.json').then(r => r.json()).then(d => { P = d.map(x => ({h: x.h, t: x.t, type: x.type, p: x.p, c: x.c})); buildData(); render(); }).catch(() => { view.textContent = 'No se pudo cargar el catálogo.'; });
+fetch('data.json').then(r => r.json()).then(d => { P = d.map(x => { const s = x.s || {}; const d0 = s['Descripción'] || x.d || ''; const txt = x.t + ' ' + (s['Materiales'] || '').slice(0, 300); return {h: x.h, t: x.t, type: x.type, p: x.p, c: x.c, d: d0, tones: TONES.filter(([, re]) => re.test(txt)).map(([n]) => n)}; }); buildData(); render(); }).catch(() => { view.textContent = 'No se pudo cargar el catálogo.'; });
 }
 </script>
 </body>
