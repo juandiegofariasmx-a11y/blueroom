@@ -125,33 +125,25 @@ nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height
 .cine .hint i{width:1.5px;height:28px;background:linear-gradient(#fff,transparent);animation:drip 1.6s infinite}
 @keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .cine .btn.w{background:#fff;color:#151515}.cine .btn.g{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8)}
-.cine.short{height:auto}.cine.short .st{position:relative;height:88vh}
+.cine.short{height:auto}.cine.short .st{position:relative;height:calc(100vh - 84px);min-height:560px}
 .trust{border-bottom:1px solid var(--line);background:var(--bg)}
 .trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding-block:26px}
 .trust div{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--mut)}.trust b{display:block;color:var(--ink);font-weight:600;font-size:15px}
 .trust svg{flex:none;color:var(--blue)}
 @media(max-width:860px){.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="cine" id="cine" aria-label="Sala Esquinera Litibu">
+<section class="cine short" id="cine" aria-label="Sala Esquinera Litibu">
 <div class="st">
 <video class="layer l1" id="heroV" src="https://d8j0ntlcm91z4.cloudfront.net/user_39XfBBzoI5q6fFpFdPAgy7pLEGX/hf_20261213_222713_1b963306-1ebd-43ec-ad0b-9602a6557a17.mp4" poster="img/sala-esquinera-litibu-kirby-white-0.webp" muted playsinline autoplay preload="auto" aria-label="Sala Esquinera Litibu en una sala iluminada"></video>
-<img class="layer l2" src="img/sala-esquinera-litibu-kirby-white-3.webp" alt="Detalle de cojines de la Sala Litibu">
 <div class="shade"></div>
 <div class="txt"><div class="wrap">
 <h1 class="split">Arma tu casa, pieza por pieza</h1>
 <p class="lead">Salas, comedores, recámaras y colchones con 50% de descuento. Compra en línea o visita cualquiera de nuestras 10 tiendas.</p>
 <div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn w" href="#catalogo" data-c="Todo">Ver catálogo</a><a class="btn g" href="#tiendas">Encuentra tu tienda</a></div>
 </div></div>
-<div class="t2"><div><p style="margin:0 0 10px;font-weight:500;opacity:.85">Sala Esquinera Litibu · Kirby White</p><h3>Se siente igual de bien que como se ve</h3></div><a class="btn w" href="#p-sala-esquinera-litibu-kirby-white">Ver la sala · $32,990</a></div>
 <div class="hint" aria-hidden="true">Desliza<i></i></div>
 </div>
 </section>
-<section class="trust" aria-label="Por qué Blue Room"><div class="wrap">
-<div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span><b>Envíos a todo México</b>Desde Monterrey a tu puerta</span></div>
-<div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 10l8-6 8 6v10H4z"/><path d="M10 20v-6h4v6"/></svg><span><b>10 tiendas</b>Nuevo León y Coahuila</span></div>
-<div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span><b>Facturación</b>Para personas y empresas</span></div>
-<div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg><span><b>Asesoría por WhatsApp</b>81 2321 3715</span></div>
-</div></section>
 <style>
 /* Diseña tu espacio — servicio gratuito de diseño */
 .ds{position:relative;background:#14110d;color:#F1EEE8;overflow:hidden;scroll-margin-top:84px}
@@ -301,6 +293,12 @@ select.dsin{appearance:none;cursor:pointer;background-image:linear-gradient(45de
 <div class="dsok" id="dsDone" hidden tabindex="-1"></div>
 <p class="dsnote" id="dsNote"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sin costo y sin compromiso de compra</p>
 </form>
+</div></section>
+<section class="trust" aria-label="Por qué Blue Room"><div class="wrap">
+<div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.6"/><circle cx="17" cy="17.5" r="1.6"/></svg><span><b>Envíos a todo México</b>Desde Monterrey a tu puerta</span></div>
+<div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 10l8-6 8 6v10H4z"/><path d="M10 20v-6h4v6"/></svg><span><b>10 tiendas</b>Nuevo León y Coahuila</span></div>
+<div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><span><b>Facturación</b>Para personas y empresas</span></div>
+<div><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg><span><b>Asesoría por WhatsApp</b>81 2321 3715</span></div>
 </div></section>
 
 <style>
@@ -726,7 +724,6 @@ const initHome = () => {
  quiz();
  splitAll($('home')); upAll($('home'));
  if (!hasG) { $('ambientes').classList.add('static'); return; }
- cine($('cine'), '64% 47%', tl => tl.to('#cine .txt', {opacity: 0, y: -80, duration: .3}, .02).to('#cine .hint', {opacity: 0, duration: .08}, 0).to('#cine .t2', {opacity: 1, y: -16, duration: .2}, 1.02));
  gsap.from('#cine .lead, #cine .txt .btn', {y: 24, opacity: 0, duration: .9, stagger: .1, delay: .5, ease: 'power3.out'});
  document.querySelectorAll('.cat img').forEach(i => gsap.to(i, {yPercent: 10, ease: 'none', scrollTrigger: {trigger: i.parentNode, start: 'top bottom', end: 'bottom top', scrub: true}}));
  const tr = $('rooms'), hz = $('ambientes');
