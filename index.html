@@ -66,7 +66,7 @@ nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height
 <header id="hdr"><div class="wrap">
 <div class="hl"><button aria-label="Abrir menú" id="mBtn" class="burger" aria-expanded="false"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><nav class="main" aria-label="Categorías"><a href="#catalogo" data-c="Salas">Salas</a><a href="#catalogo" data-c="Comedores">Comedores</a><a href="#catalogo" data-c="Recámaras">Recámaras</a><a href="#catalogo" data-c="Colchones">Colchones</a></nav></div>
 <a class="logo" href="#inicio"><img src="img/logo.png" alt="Blue Room, Custom Furniture Design" width="117" height="50"></a>
-<div class="hr"><nav class="main" aria-label="Más"><a href="#tiendas">Tiendas</a><a href="#catalogo" data-c="Todo">Catálogo</a></nav><div class="ic">
+<div class="hr"><nav class="main" aria-label="Más"><a href="#diseno">Diseño gratis</a><a href="#tiendas">Tiendas</a><a href="#catalogo" data-c="Todo">Catálogo</a></nav><div class="ic">
 <button aria-label="Buscar" id="sBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>
 <button aria-label="Favoritos" id="favBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><b id="favN" data-n="0"></b></button>
 <button aria-label="Carrito" id="cartBtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="cartN" data-n="0"></b></button>
@@ -74,7 +74,7 @@ nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height
 </div></header>
 <div class="drawer" id="drawer"><div class="bg" data-close></div><nav aria-label="Menú">
 <button class="x" aria-label="Cerrar menú" data-close>×</button>
-<a href="#catalogo" data-c="Salas">Salas</a><a href="#catalogo" data-c="Comedores">Comedores</a><a href="#catalogo" data-c="Recámaras">Recámaras</a><a href="#catalogo" data-c="Colchones">Colchones</a><a href="#catalogo" data-c="Todo">Todo el catálogo</a><a href="#tiendas">Tiendas</a>
+<a href="#catalogo" data-c="Salas">Salas</a><a href="#catalogo" data-c="Comedores">Comedores</a><a href="#catalogo" data-c="Recámaras">Recámaras</a><a href="#catalogo" data-c="Colchones">Colchones</a><a href="#catalogo" data-c="Todo">Todo el catálogo</a><a href="#diseno">Diseño gratis</a><a href="#tiendas">Tiendas</a>
 <a class="sm" href="#inicio">Expo Blue Room</a><a class="sm" href="#inicio">Blue Room Business</a><a class="sm" href="#inicio" data-fav>Favoritos</a>
 <p style="margin:18px 0 0;color:#5E6066;font-size:14px">WhatsApp 81 2321 3715<br>ventasonline@blueroom.mx</p>
 </nav></div>
@@ -276,6 +276,157 @@ nav.main a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height
 </div></section>
 
 <style>
+/* Diseña tu espacio — servicio gratuito de diseño */
+.ds{position:relative;background:#14110d;color:#F1EEE8;overflow:hidden;scroll-margin-top:84px}
+.ds::before{content:"";position:absolute;inset:auto -20% -40% auto;width:70vw;height:70vw;border-radius:50%;background:radial-gradient(closest-side,rgba(36,63,219,.28),transparent);pointer-events:none}
+.dsg{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);grid-template-areas:"i f" "x f";grid-template-rows:auto 1fr;column-gap:clamp(36px,6vw,96px);align-items:start}
+.dsi{grid-area:i}.dsx{grid-area:x}.dsf{grid-area:f}
+.ds .eyebrow{color:#AEB9FF}
+.ds h2{color:#fff;max-width:13ch}
+.ds .lead2{color:#C9C4BA;max-width:46ch;margin:20px 0 0;font-size:17px}
+.dssteps{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:0;border-top:1px solid rgba(255,255,255,.12)}
+.dssteps li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.dssteps b{font:500 14px var(--f2);color:#AEB9FF;letter-spacing:.04em;padding-top:3px}
+.dssteps strong{display:block;font:500 20px/1.25 var(--f2);letter-spacing:-.015em;color:#fff}
+.dssteps span{display:block;color:#A8A399;font-size:14px;margin-top:2px}
+.dsvis{position:relative;margin-top:44px;aspect-ratio:5/4;max-width:560px}
+.dsvis>img{position:absolute;inset:0 18% 12% 0;width:82%;height:88%;object-fit:cover;border-radius:6px}
+.dsmock{position:absolute;right:0;bottom:0;width:min(62%,300px);background:#F6F4F0;color:#151515;border-radius:12px;padding:16px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.dsmock small{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:#5E6066;letter-spacing:.06em;text-transform:uppercase}
+.dsmock h4{margin:6px 0 12px;font:500 18px/1.15 var(--f2);letter-spacing:-.02em}
+.dsmock ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.dsmock li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:12.5px;font-weight:500}
+.dsmock li img{width:44px;height:44px;object-fit:contain;background:#EFECE6;border-radius:6px;padding:4px}
+.dsmock li em{font-style:normal;color:#5E6066}
+.dsmock .tot{display:flex;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid #E4E0D8;font-weight:700;font-size:14px}
+.dsmock .tag{position:absolute;top:-12px;left:16px;background:#243FDB;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:4px 10px;letter-spacing:.02em}
+
+.dsf [hidden]{display:none!important}
+.dsf{position:sticky;top:104px;scroll-margin-top:104px;background:var(--card);color:var(--ink);border-radius:16px;padding:clamp(22px,3.4vw,44px);box-shadow:0 40px 80px rgba(0,0,0,.35)}
+.dsf .qtop{margin-bottom:26px}
+.dsf .qtop span{font-size:13px;font-weight:600;color:var(--mut)}
+.dsf fieldset{border:0;margin:0;padding:0;min-width:0}
+.dsf h3{font-size:clamp(24px,2.4vw,32px);margin-bottom:6px}
+.dsf .sub{color:var(--mut);margin:0 0 22px;font-size:15px}
+.dsl{display:block;font-weight:600;font-size:14px;margin:22px 0 10px}.dsl i{font-style:normal;font-weight:500;color:var(--mut)}
+.dsch{display:flex;flex-wrap:wrap;gap:8px}
+.dsch button{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Manrope,sans-serif;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.dsch button:hover{border-color:var(--ink)}
+.dsch button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.dsin{width:100%;min-height:52px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:500 16px Manrope,sans-serif;padding:0 16px;transition:border-color .2s}
+textarea.dsin{min-height:104px;padding:14px 16px;resize:vertical;line-height:1.5}
+select.dsin{appearance:none;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.dsin:focus{outline:none;border-color:var(--blue)}
+.dsin[aria-invalid=true]{border-color:#C8312B}
+.dsrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.dsrow .dsl{margin-top:18px}
+.dsdrop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;min-height:170px;border:1.5px dashed var(--line);border-radius:12px;background:var(--bg);padding:22px;cursor:pointer;transition:border-color .2s,background .2s}
+.dsdrop:hover,.dsdrop.over{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 6%,var(--bg))}
+.dsdrop svg{color:var(--blue)}.dsdrop strong{font-weight:600}.dsdrop span{font-size:13px;color:var(--mut)}
+.dsdrop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.dsth{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px;margin-top:12px}
+.dsth:empty{display:none}
+.dsth div{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--tile)}
+.dsth img{width:100%;height:100%;object-fit:cover}
+.dsth button{position:absolute;top:4px;right:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(10,10,14,.7);color:#fff;font-size:16px;line-height:1;cursor:pointer}
+.dsth .ld{display:grid;place-items:center;font-size:12px;color:var(--mut)}
+.dsck{display:flex;gap:12px;align-items:flex-start;margin-top:22px;font-size:14px;color:var(--mut);cursor:pointer}
+.dsck input{width:20px;height:20px;margin:1px 0 0;accent-color:#243FDB;flex:none}
+.dserr{color:#C8312B;font-size:13px;font-weight:600;margin:10px 0 0;min-height:1em}
+.dsf .qnav{align-items:center}
+.dsf .skip{border:0;background:none;color:var(--mut);font:600 14px Manrope,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
+.dsok{text-align:center;padding:12px 0}
+.dsok .ring{width:72px;height:72px;margin:0 auto 20px;border-radius:50%;background:color-mix(in srgb,var(--blue) 12%,var(--card));display:grid;place-items:center;color:var(--blue)}
+.dsok .folio{display:inline-block;margin:18px 0 6px;padding:8px 14px;border-radius:8px;background:var(--bg);font:600 14px Manrope,sans-serif;letter-spacing:.04em}
+.dsok ol{text-align:left;max-width:380px;margin:22px auto 26px;padding:0;list-style:none;display:grid;gap:12px}
+.dsok li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;font-size:15px}.dsok li b{color:var(--blue);font-weight:700}
+.dsf .btn[disabled]{opacity:.6;cursor:wait;translate:none}
+.dsnote{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:18px;font-size:13px;color:var(--mut)}
+@media(max-width:900px){.dsg{grid-template-columns:minmax(0,1fr)}.dsf{position:relative;top:auto;margin-top:32px}.dsg{grid-template-areas:"i" "f" "x";grid-template-rows:auto}.dsvis{max-width:none}}
+@media(max-width:560px){.dsrow{grid-template-columns:minmax(0,1fr)}.dsvis{aspect-ratio:4/4.2}.dsmock{width:72%}}
+</style>
+<section class="ds band" id="diseno" aria-labelledby="dsH"><div class="wrap dsg">
+<div class="dsi">
+<span class="eyebrow">Diseño de interiores · Sin costo</span>
+<h2 class="split" id="dsH">Diseñamos tu espacio. Tú solo mándanos fotos.</h2>
+<p class="lead2">Un diseñador de Blue Room arma tu sala, comedor o recámara completos, con muebles que sí caben en tu espacio y en tu presupuesto.</p>
+</div>
+<div class="dsx">
+<ol class="dssteps" data-up>
+<li><b>01</b><div><strong>Mándanos fotos y medidas</strong><span>Desde tu celular, en dos minutos.</span></div></li>
+<li><b>02</b><div><strong>Un diseñador te llama</strong><span>Para conocer tu estilo y cómo usas el espacio.</span></div></li>
+<li><b>03</b><div><strong>Recibe tu propuesta en 48 horas</strong><span>Plano, muebles elegidos y presupuesto total.</span></div></li>
+</ol>
+<div class="dsvis" data-up aria-hidden="true">
+<img src="img/sala-esquinera-evans-chaise-derecho-con-consola-0.webp" alt="" loading="lazy">
+<div class="dsmock"><span class="tag">Ejemplo de propuesta</span>
+<small><span>Propuesta · Sala</span><span>48 h</span></small>
+<h4>Sala para una pared de 3.2 m</h4>
+<ul>
+<li><img src="img/sala-esquinera-evans-chaise-derecho-con-consola-c.webp" alt=""><span>Sala Evans<br><em>Esquinera con chaise</em></span><span>$24,990</span></li>
+<li><img src="img/mesa-de-centro-brush-parota-c.webp" alt=""><span>Mesa Brush<br><em>Parota</em></span><span>$5,690</span></li>
+<li><img src="img/sillon-aria-magic-charcoal-c.webp" alt=""><span>Sillón Aria<br><em>Magic Charcoal</em></span><span>$6,790</span></li>
+</ul>
+<div class="tot"><span>Total</span><span>$37,470</span></div>
+</div>
+</div>
+</div>
+
+<form class="dsf" id="dsForm" novalidate aria-live="polite">
+<div class="qtop"><div class="qdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div><span id="dsStepN">Paso 1 de 3</span></div>
+
+<fieldset data-ds="0">
+<h3>Cuéntanos de tu espacio</h3>
+<p class="sub">Elige todo lo que quieras diseñar.</p>
+<span class="dsl" id="dsL1">¿Qué espacio quieres diseñar?</span>
+<div class="dsch" data-k="espacio" data-multi role="group" aria-labelledby="dsL1"><button type="button">Sala</button><button type="button">Comedor</button><button type="button">Recámara</button><button type="button">Recámara infantil</button><button type="button">Estudio</button><button type="button">Toda la casa</button></div>
+<span class="dsl" id="dsL2">Presupuesto aproximado</span>
+<div class="dsch" data-k="presupuesto" role="group" aria-labelledby="dsL2"><button type="button">Hasta $15,000</button><button type="button">$15,000 a $40,000</button><button type="button">$40,000 a $80,000</button><button type="button">Más de $80,000</button><button type="button">Aún no sé</button></div>
+<span class="dsl" id="dsL3">Tu estilo <i>(opcional)</i></span>
+<div class="dsch" data-k="estilo" role="group" aria-labelledby="dsL3"><button type="button">Moderno</button><button type="button">Clásico</button><button type="button">Minimalista</button><button type="button">Cálido y natural</button><button type="button">Que me sorprendan</button></div>
+<p class="dserr" id="dsE0"></p>
+<div class="qnav"><span></span><button type="button" class="btn" data-next>Continuar</button></div>
+</fieldset>
+
+<fieldset data-ds="1" hidden>
+<h3>Muéstranos tu espacio</h3>
+<p class="sub">Toma fotos desde las esquinas, con buena luz. Entre más ángulos, mejor propuesta.</p>
+<label class="dsdrop" id="dsDrop"><input type="file" id="dsFiles" accept="image/*" multiple aria-label="Subir fotos de tu espacio">
+<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>
+<strong>Toma o sube tus fotos</strong><span>Hasta 6 fotos · JPG, PNG o HEIC</span></label>
+<div class="dsth" id="dsThumbs"></div>
+<span class="dsl"><label for="dsMed">Medidas del espacio <i>(opcional)</i></label></span>
+<input class="dsin" id="dsMed" name="medidas" placeholder="Ej. pared de 3.2 m, cuarto de 4 × 3.5 m">
+<span class="dsl"><label for="dsNotas">¿Qué te gustaría lograr? <i>(opcional)</i></label></span>
+<textarea class="dsin" id="dsNotas" name="notas" placeholder="Ej. Quiero una sala donde quepan 6 personas y que combine con mi piso de madera."></textarea>
+<p class="dserr" id="dsE1"></p>
+<div class="qnav"><button type="button" class="btn o" data-prev>Atrás</button><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end"><button type="button" class="skip" data-skip>Continuar sin fotos</button><button type="button" class="btn" data-next>Continuar</button></div></div>
+</fieldset>
+
+<fieldset data-ds="2" hidden>
+<h3>¿A dónde te contactamos?</h3>
+<p class="sub">Un diseñador te llama para empezar. Tu propuesta llega en 48 horas.</p>
+<div class="dsrow">
+<div><span class="dsl"><label for="dsNom">Nombre</label></span><input class="dsin" id="dsNom" name="nombre" autocomplete="name" required></div>
+<div><span class="dsl"><label for="dsTel">Teléfono celular</label></span><input class="dsin" id="dsTel" name="telefono" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="81 1234 5678" required></div>
+</div>
+<div class="dsrow">
+<div><span class="dsl"><label for="dsMail">Correo <i>(opcional)</i></label></span><input class="dsin" id="dsMail" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com"></div>
+<div><span class="dsl"><label for="dsTienda">Tienda más cercana</label></span><select class="dsin" id="dsTienda" name="tienda"><option value="">Selecciona una tienda</option></select></div>
+</div>
+<span class="dsl" id="dsL4">¿Cuándo te llamamos?</span>
+<div class="dsch" data-k="horario" role="group" aria-labelledby="dsL4"><button type="button">Mañana</button><button type="button">Tarde</button><button type="button">Noche</button><button type="button">Cualquier hora</button></div>
+<label class="dsck"><input type="checkbox" id="dsOk" required><span>Acepto que Blue Room use mis datos para contactarme sobre este diseño, según su <a href="#inicio">aviso de privacidad</a>.</span></label>
+<p class="dserr" id="dsE2"></p>
+<div class="qnav"><button type="button" class="btn o" data-prev>Atrás</button><button type="submit" class="btn" id="dsSend">Pedir mi diseño gratis</button></div>
+</fieldset>
+
+<div class="dsok" id="dsDone" hidden tabindex="-1"></div>
+<p class="dsnote" id="dsNote"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Sin costo y sin compromiso de compra</p>
+</form>
+</div></section>
+
+<style>
 .stores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:36px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .store{background:var(--bg);padding:24px;color:var(--ink);transition:background .3s}
 .store:hover{background:var(--card)}
@@ -383,7 +534,7 @@ footer a{color:#B9BBC2;display:block;margin-top:10px;text-decoration:none}footer
 <footer><div class="wrap">
 <div><span class="flogo"><img src="img/logo.png" alt="Blue Room" width="108" height="46" loading="lazy"></span><a href="#inicio">WhatsApp 81 2321 3715</a><a href="#inicio">ventasonline@blueroom.mx</a></div>
 <div><strong>Comprar</strong><a href="#catalogo" data-c="Salas">Salas</a><a href="#catalogo" data-c="Comedores">Comedores</a><a href="#catalogo" data-c="Recámaras">Recámaras</a><a href="#catalogo" data-c="Colchones">Colchones</a><a href="#inicio">Decoración y jardín</a></div>
-<div><strong>Blue Room</strong><a href="#inicio">Quiénes somos</a><a href="#inicio">Expo Blue Room</a><a href="#inicio">Blue Room Business</a><a href="#inicio">Bolsa de trabajo</a><a href="#tiendas">Tiendas</a></div>
+<div><strong>Blue Room</strong><a href="#diseno">Diseño de interiores gratis</a><a href="#inicio">Quiénes somos</a><a href="#inicio">Expo Blue Room</a><a href="#inicio">Blue Room Business</a><a href="#inicio">Bolsa de trabajo</a><a href="#tiendas">Tiendas</a></div>
 <div><strong>Ayuda</strong><a href="#inicio">Formas de pago</a><a href="#inicio">Condiciones de entrega</a><a href="#inicio">Facturación</a><a href="#inicio">Cancelaciones y devoluciones</a><a href="#inicio">Aviso de privacidad</a></div>
 </div><div class="wrap fb"><span>© 2026 Blue Room</span><span>Prototipo de rediseño interno. Fotos, precios y logo tomados de blueroom.mx el 10 dic 2026.</span></div></footer>
 
@@ -741,6 +892,142 @@ const route = () => {
 addEventListener('hashchange', route);
 saveFavs();
 fetch('data.json').then(r => r.json()).then(d => { P = d; buildItems(); route(); }).catch(() => { $('best').textContent = 'No se pudo cargar el catálogo.'; });
+}
+</script>
+<script>
+/* Diseña tu espacio: formulario de 3 pasos.
+   Para recibir las solicitudes, pon en DS_CFG.endpoint la URL de un servicio de formularios
+   que acepte archivos (Formspree, Basin, Getform o un servidor propio). Recibe un POST
+   multipart con los campos de texto y las fotos en "foto1", "foto2"…
+   Mientras endpoint esté vacío, el formulario funciona en modo demostración: no envía nada. */
+const DS_CFG = {endpoint: '', whatsapp: '5218123213715'};
+{
+const f = document.getElementById('dsForm'); if (f) {
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const STEPS = [...f.querySelectorAll('fieldset[data-ds]')], dots = f.querySelectorAll('.qdots i');
+const S = {espacio: [], presupuesto: '', estilo: '', horario: ''};
+const fotos = []; const MAX = 6;
+let step = 0, sinFotos = false;
+
+['Barragán','La Fe','Calzada del Valle','Cumbres Elite','Leones','Prolongación Madero','La Rioja','Santiago','Saltillo','Torreón']
+ .forEach(n => $('dsTienda').insertAdjacentHTML('beforeend', `<option>${n}</option>`));
+
+f.querySelectorAll('.dsch').forEach(g => g.addEventListener('click', e => {
+ const b = e.target.closest('button'); if (!b) return;
+ const k = g.dataset.k, v = b.textContent;
+ if ('multi' in g.dataset) {
+  const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on);
+  S[k] = on ? [...S[k], v] : S[k].filter(x => x !== v);
+ } else {
+  const on = S[k] !== v; g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', on && x === b)); S[k] = on ? v : '';
+ }
+ $('dsE' + step).textContent = '';
+}));
+
+const go = n => {
+ step = n; STEPS.forEach((s, i) => s.hidden = i !== n);
+ dots.forEach((d, i) => d.classList.toggle('on', i <= n));
+ $('dsStepN').textContent = `Paso ${n + 1} de 3`;
+ const r = f.getBoundingClientRect(); if (r.top < 0) f.scrollIntoView({block: 'start'});
+ const first = STEPS[n].querySelector('h3'); first.setAttribute('tabindex', '-1'); first.focus({preventScroll: true});
+};
+const tel = () => { const d = $('dsTel').value.replace(/\D/g, ''); return d.length >= 10 ? d.slice(-10) : ''; };
+const check = n => {
+ const err = m => { $('dsE' + n).textContent = m; return false; };
+ if (n === 0) {
+  if (!S.espacio.length) return err('Elige al menos un espacio.');
+  if (!S.presupuesto) return err('Elige un presupuesto aproximado. Si no sabes, toca "Aún no sé".');
+ }
+ if (n === 1 && !fotos.length && !sinFotos) return err('Sube al menos una foto, o toca "Continuar sin fotos".');
+ if (n === 2) {
+  const bad = [];
+  $('dsNom').setAttribute('aria-invalid', !$('dsNom').value.trim()); if (!$('dsNom').value.trim()) bad.push('tu nombre');
+  $('dsTel').setAttribute('aria-invalid', !tel()); if (!tel()) bad.push('un teléfono de 10 dígitos');
+  const m = $('dsMail').value.trim(), mOk = !m || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
+  $('dsMail').setAttribute('aria-invalid', !mOk); if (!mOk) bad.push('un correo válido');
+  if (bad.length) return err('Falta ' + bad.join(', ') + '.');
+  if (!$('dsOk').checked) return err('Acepta el aviso de privacidad para continuar.');
+ }
+ $('dsE' + n).textContent = ''; return true;
+};
+f.addEventListener('click', e => {
+ if (e.target.closest('[data-next]') && check(step)) go(step + 1);
+ if (e.target.closest('[data-prev]')) go(step - 1);
+ if (e.target.closest('[data-skip]')) { sinFotos = true; go(2); }
+});
+['dsNom', 'dsTel', 'dsMail'].forEach(id => $(id).addEventListener('input', () => $(id).removeAttribute('aria-invalid')));
+
+/* Fotos: se reducen a 1600 px en JPEG antes de enviarse, para que pesen poco. */
+const shrink = file => new Promise(res => {
+ const url = URL.createObjectURL(file), img = new Image();
+ img.onload = () => {
+  const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+  c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+  c.toBlob(b => res(b ? new File([b], file.name.replace(/\.\w+$/, '') + '.jpg', {type: 'image/jpeg'}) : file), 'image/jpeg', .82);
+ };
+ img.onerror = () => { URL.revokeObjectURL(url); res(file); };
+ img.src = url;
+});
+const drawThumbs = () => {
+ $('dsThumbs').innerHTML = fotos.map((x, i) => `<div>${x.url ? `<img src="${x.url}" alt="Foto ${i + 1}">` : '<span class="ld">Foto</span>'}<button type="button" data-rm="${i}" aria-label="Quitar foto ${i + 1}">×</button></div>`).join('');
+ $('dsDrop').querySelector('strong').textContent = fotos.length ? `${fotos.length} de ${MAX} fotos · agrega más` : 'Toma o sube tus fotos';
+};
+const addFiles = async list => {
+ const imgs = [...list].filter(x => x.type.startsWith('image/') || /\.(heic|heif)$/i.test(x.name));
+ const room = MAX - fotos.length;
+ if (imgs.length > room) $('dsE1').textContent = `Puedes subir hasta ${MAX} fotos.`; else $('dsE1').textContent = '';
+ for (const x of imgs.slice(0, Math.max(room, 0))) {
+  const file = await shrink(x);
+  fotos.push({file, url: file.type === 'image/jpeg' || file.type === 'image/png' ? URL.createObjectURL(file) : ''});
+  sinFotos = false; drawThumbs();
+ }
+};
+$('dsFiles').addEventListener('change', e => { addFiles(e.target.files); e.target.value = ''; });
+$('dsThumbs').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (!b) return; const [x] = fotos.splice(+b.dataset.rm, 1); if (x.url) URL.revokeObjectURL(x.url); drawThumbs(); });
+const drop = $('dsDrop');
+['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+
+const resumen = folio => [
+ `Hola, pedí un diseño gratis en la página (folio ${folio}).`,
+ `Nombre: ${$('dsNom').value.trim()}`, `Espacio: ${S.espacio.join(', ')}`, `Presupuesto: ${S.presupuesto}`,
+ S.estilo && `Estilo: ${S.estilo}`, $('dsMed').value.trim() && `Medidas: ${$('dsMed').value.trim()}`,
+ $('dsTienda').value && `Tienda: ${$('dsTienda').value}`
+].filter(Boolean).join('\n');
+
+f.addEventListener('submit', async e => {
+ e.preventDefault(); if (!check(2)) return;
+ const btn = $('dsSend'); btn.disabled = true; btn.textContent = 'Enviando…';
+ const d = new Date(), folio = 'BR-' + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+ const fd = new FormData();
+ const campos = {folio, nombre: $('dsNom').value.trim(), telefono: tel(), correo: $('dsMail').value.trim(), espacio: S.espacio.join(', '), presupuesto: S.presupuesto, estilo: S.estilo, horario: S.horario, tienda: $('dsTienda').value, medidas: $('dsMed').value.trim(), notas: $('dsNotas').value.trim(), fotos: fotos.length, _subject: `Diseño gratis ${folio} · ${S.espacio.join(', ')} · ${$('dsNom').value.trim()}`};
+ Object.entries(campos).forEach(([k, v]) => fd.append(k, v));
+ fotos.forEach((x, i) => fd.append('foto' + (i + 1), x.file, x.file.name));
+ try {
+  if (DS_CFG.endpoint) {
+   const r = await fetch(DS_CFG.endpoint, {method: 'POST', body: fd, headers: {Accept: 'application/json'}});
+   if (!r.ok) throw new Error(r.status);
+  } else { console.info('[Diseño gratis] Modo demostración, no se envió nada:', campos); await new Promise(r => setTimeout(r, 900)); }
+ } catch (err) {
+  btn.disabled = false; btn.textContent = 'Pedir mi diseño gratis';
+  $('dsE2').innerHTML = `No pudimos enviar tu solicitud. Intenta otra vez o <a href="https://wa.me/${DS_CFG.whatsapp}?text=${encodeURIComponent(resumen(folio))}" target="_blank" rel="noopener">mándala por WhatsApp</a>.`;
+  return;
+ }
+ const nombre = esc($('dsNom').value.trim().split(/\s+/)[0]);
+ STEPS.forEach(s => s.hidden = true); f.querySelector('.qtop').hidden = true; $('dsNote').hidden = true;
+ const done = $('dsDone'); done.hidden = false;
+ done.innerHTML = `<div class="ring"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+ <h3>¡Listo, ${nombre}!</h3><p class="sub" style="margin:8px auto 0;max-width:36ch">Recibimos tu solicitud${fotos.length ? ` y tus ${fotos.length} foto${fotos.length === 1 ? '' : 's'}` : ''}.</p>
+ <span class="folio">Folio ${folio}</span>
+ <ol><li><b>1</b><span>Un diseñador te llama${S.horario && S.horario !== 'Cualquier hora' ? ` en la ${S.horario.toLowerCase()}` : ''} al ${esc(tel().replace(/(\d{2})(\d{4})(\d{4})/, '$1 $2 $3'))}.</span></li><li><b>2</b><span>Recibes tu propuesta en 48 horas: plano, muebles y presupuesto.</span></li><li><b>3</b><span>Si te gusta, la ves en tienda o la compras en línea.</span></li></ol>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><a class="btn" href="#catalogo" data-c="Todo">Ver el catálogo</a><a class="btn o" href="https://wa.me/${DS_CFG.whatsapp}?text=${encodeURIComponent(resumen(folio))}" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>`;
+ done.focus({preventScroll: true});
+ const r = f.getBoundingClientRect(); if (r.top < 0) f.scrollIntoView({block: 'start'});
+});
+}
 }
 </script>
 </body>
