@@ -896,11 +896,11 @@ fetch('data.json').then(r => r.json()).then(d => { P = d; buildItems(); route();
 </script>
 <script>
 /* Diseña tu espacio: formulario de 3 pasos.
-   Para recibir las solicitudes, pon en DS_CFG.endpoint la URL de un servicio de formularios
-   que acepte archivos (Formspree, Basin, Getform o un servidor propio). Recibe un POST
-   multipart con los campos de texto y las fotos en "foto1", "foto2"…
-   Mientras endpoint esté vacío, el formulario funciona en modo demostración: no envía nada. */
-const DS_CFG = {endpoint: '', whatsapp: '5218123213715'};
+   Las solicitudes llegan por correo con FormSubmit (formsubmit.co), con las fotos adjuntas.
+   La primera solicitud manda un correo de activación a la dirección de abajo: hay que confirmarlo.
+   Después FormSubmit manda una clave aleatoria; se puede poner en lugar del correo para no mostrarlo.
+   Si endpoint queda vacío, el formulario funciona en modo demostración y no envía nada. */
+const DS_CFG = {endpoint: 'https://formsubmit.co/juandiegofariasmx@gmail.com', whatsapp: '5218123213715'};
 {
 const f = document.getElementById('dsForm'); if (f) {
 const $ = id => document.getElementById(id);
@@ -998,22 +998,32 @@ const resumen = folio => [
  $('dsTienda').value && `Tienda: ${$('dsTienda').value}`
 ].filter(Boolean).join('\n');
 
+/* Envío como formulario normal (multipart) a un iframe oculto: así viajan las fotos adjuntas. */
+const enviar = campos => new Promise((ok, fail) => {
+ const name = 'dsFrame' + Date.now(), fr = document.createElement('iframe'), fm = document.createElement('form');
+ fr.name = name; fr.hidden = true; fr.setAttribute('aria-hidden', 'true');
+ Object.assign(fm, {method: 'POST', action: DS_CFG.endpoint, enctype: 'multipart/form-data', target: name}); fm.hidden = true;
+ const add = (k, v) => { const i = document.createElement('input'); i.type = 'hidden'; i.name = k; i.value = v; fm.appendChild(i); };
+ Object.entries({...campos, _captcha: 'false', _template: 'table', _honey: ''}).forEach(([k, v]) => add(k, v));
+ if (window.DataTransfer) fotos.forEach((x, i) => {
+  try { const dt = new DataTransfer(); dt.items.add(x.file); const inp = document.createElement('input'); inp.type = 'file'; inp.name = 'foto' + (i + 1); inp.files = dt.files; fm.appendChild(inp); } catch (_) {}
+ });
+ let done = false; const end = (good, err) => { if (done) return; done = true; clearTimeout(t); setTimeout(() => { fr.remove(); fm.remove(); }, 1000); good ? ok() : fail(err); };
+ const t = setTimeout(() => end(false, new Error('timeout')), 45000);
+ fr.addEventListener('load', () => end(true));
+ document.body.append(fr, fm); fm.submit();
+});
 f.addEventListener('submit', async e => {
  e.preventDefault(); if (!check(2)) return;
  const btn = $('dsSend'); btn.disabled = true; btn.textContent = 'Enviando…';
  const d = new Date(), folio = 'BR-' + String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
- const fd = new FormData();
  const campos = {folio, nombre: $('dsNom').value.trim(), telefono: tel(), correo: $('dsMail').value.trim(), espacio: S.espacio.join(', '), presupuesto: S.presupuesto, estilo: S.estilo, horario: S.horario, tienda: $('dsTienda').value, medidas: $('dsMed').value.trim(), notas: $('dsNotas').value.trim(), fotos: fotos.length, _subject: `Diseño gratis ${folio} · ${S.espacio.join(', ')} · ${$('dsNom').value.trim()}`};
- Object.entries(campos).forEach(([k, v]) => fd.append(k, v));
- fotos.forEach((x, i) => fd.append('foto' + (i + 1), x.file, x.file.name));
  try {
-  if (DS_CFG.endpoint) {
-   const r = await fetch(DS_CFG.endpoint, {method: 'POST', body: fd, headers: {Accept: 'application/json'}});
-   if (!r.ok) throw new Error(r.status);
-  } else { console.info('[Diseño gratis] Modo demostración, no se envió nada:', campos); await new Promise(r => setTimeout(r, 900)); }
+  if (fotos.reduce((t, x) => t + x.file.size, 0) > 9.5e6) throw new Error('Las fotos pesan demasiado. Quita alguna e intenta de nuevo.');
+  if (DS_CFG.endpoint) await enviar(campos); else { console.info('[Diseño gratis] Modo demostración, no se envió nada:', campos); await new Promise(r => setTimeout(r, 900)); }
  } catch (err) {
   btn.disabled = false; btn.textContent = 'Pedir mi diseño gratis';
-  $('dsE2').innerHTML = `No pudimos enviar tu solicitud. Intenta otra vez o <a href="https://wa.me/${DS_CFG.whatsapp}?text=${encodeURIComponent(resumen(folio))}" target="_blank" rel="noopener">mándala por WhatsApp</a>.`;
+  $('dsE2').innerHTML = `${/pesan/.test(err.message) ? esc(err.message) + ' ' : ''}No pudimos enviar tu solicitud. Intenta otra vez o <a href="https://wa.me/${DS_CFG.whatsapp}?text=${encodeURIComponent(resumen(folio))}" target="_blank" rel="noopener">mándala por WhatsApp</a>.`;
   return;
  }
  const nombre = esc($('dsNom').value.trim().split(/\s+/)[0]);
